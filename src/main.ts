@@ -18,29 +18,25 @@ let flippedCards: Card[] = [];
 // 判定中（不一致で戻すアニメーション待ち）かどうかロックする
 let isChecking = false;
 
-// カード配列の中身をもとに、画面（#board）を描画しなおす関数
-function renderBoard() {
+// カードのidとDOM要素（ボタン）を紐づけておく
+let cardElements = new Map<number, HTMLButtonElement>();
+
+// 最初に1回だけ、n枚のボタンを作る関数
+function  buildBoard() {
 	board.innerHTML = ''; // 一度空にして作り直す
+	cardElements.clear();
 
 	for (const card of cards) {
 		const cardButton = document.createElement('button');
 		cardButton.classList.add('card');
 
-		// 揃っている場合
-		if (card.isMatched) {
-			cardButton.classList.add('matched');
-		} else if (card.isFlipped) {
-			cardButton.classList.add('flipped');
-		}
-
-		// めくれているまたは、揃っている場合
-		if (card.isFlipped || card.isMatched) {
-			// 数字を表示
-			cardButton.textContent = card.value.toString();
-		} else {
-			// それ以外は"？"
-			cardButton.textContent = '?';
-		}
+		// カードの中身を「内側の箱(inner)」+「表面(front)」+「裏面(back)」の3段階構造にする
+		cardButton.innerHTML = `
+		<div class="card-inner">
+			<div class="card-front">${card.value}</div>
+			<div class="card-back"></div>
+		</div>
+		`;
 
 		// カードがクリックされたときの処理を追加
 		cardButton.addEventListener('click', () => {
@@ -48,6 +44,17 @@ function renderBoard() {
 		});
 
 		board.appendChild(cardButton);
+		cardElements.set(card.id, cardButton);
+	}
+}
+
+// 既存のボタンのクラスだけを、今の状態に合わせて更新する関数
+function updateBoard() {
+	for (const card of cards) {
+		const cardButton = cardElements.get(card.id)!;
+			cardButton.classList.toggle('matched', card.isMatched);
+			// isFlippedまたはisMatchedのとき、flippedをつける
+			cardButton.classList.toggle('flipped', card.isFlipped || card.isMatched);
 	}
 
 	// 揃っていないカードの枚数を数えて2で割る→残りのペアを計算
@@ -67,8 +74,9 @@ restartButton.addEventListener('click', () => {
 	// 初期化
 	flippedCards = [];
 	isChecking = false;
-	// 初期化状態を画面に反映
-	renderBoard();
+	// 関数呼び出し
+	buildBoard();
+	updateBoard();
 });
 
 // クリックされたカードを受け取る
@@ -80,7 +88,7 @@ function handleCardClick(card: Card) {
 
 	card.isFlipped = true;
 	flippedCards.push(card);
-	renderBoard();
+	updateBoard();
 
 	// 2枚めくれたら判定する
 	if (flippedCards.length === 2) {
@@ -95,7 +103,7 @@ function handleCardClick(card: Card) {
 			second.isMatched = true;
 			flippedCards = [];
 			isChecking = false;
-			renderBoard()
+			updateBoard()
 		} else {
 			// 不一致の場合は800ミリ秒待ってから裏に戻す
 			// この期間操作を受け付けない
@@ -104,10 +112,11 @@ function handleCardClick(card: Card) {
 				second.isFlipped = false;
 				flippedCards = [];
 				isChecking = false;
-				renderBoard();
+				updateBoard();
 			}, 800);
 		}
 	}
 }
 
-renderBoard();
+buildBoard();
+updateBoard();
