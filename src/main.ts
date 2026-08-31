@@ -29,6 +29,8 @@ function renderBoard() {
 		// 揃っている場合
 		if (card.isMatched) {
 			cardButton.classList.add('matched');
+		} else if (card.isFlipped) {
+			cardButton.classList.add('flipped');
 		}
 
 		// めくれているまたは、揃っている場合
