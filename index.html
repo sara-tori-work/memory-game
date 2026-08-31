@@ -9,6 +9,14 @@
 <body>
 	<div id="app">
 		<h1>神経衰弱</h1>
+		<label>
+			難易度：
+			<select id="difficulty">
+				<option value="4">小（4ペア）</option>
+				<option value="8" selected>中（8ペア）</option>
+				<option value="12">大（12ペア）</option>
+			</select>
+		</label>
 		<p>残りペア：<span id="remaining"></span></p>
 		<div id="board"></div>
 		<button id="restart">もう一度遊ぶ</button>

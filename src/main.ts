@@ -7,10 +7,12 @@ const board = document.querySelector<HTMLDivElement>('#board')!;
 const remainingSpan = document.querySelector<HTMLSpanElement>('#remaining')!;
 // リスタート処理
 const restartButton = document.querySelector<HTMLButtonElement>('#restart')!;
+// 難易度取得
+const difficultySelect = document.querySelector<HTMLSelectElement>('#difficulty')!;
 
 // ゲーム全体の状態を持つ変数
 // カードの状態を書き換える必要があるため let で宣言
-let cards: Card[] = createShuffledCards();
+let cards: Card[] = createShuffledCards(Number(difficultySelect));
 
 // 今めくられている判定町のカードを一時保存する配列
 let flippedCards: Card[] = [];
@@ -70,7 +72,7 @@ function updateBoard() {
 // リスタートボタンが押されたときの処理
 restartButton.addEventListener('click', () => {
 	// カードを入れ替え（数字の配置リセット）
-	cards = createShuffledCards();
+	cards = createShuffledCards(Number(difficultySelect.value));
 	// 初期化
 	flippedCards = [];
 	isChecking = false;
@@ -120,3 +122,14 @@ function handleCardClick(card: Card) {
 
 buildBoard();
 updateBoard();
+
+difficultySelect.addEventListener('change', () => {
+	// カードを入れ替え（数字の配置リセット）
+	cards = createShuffledCards(Number(difficultySelect.value));
+	// 初期化
+	flippedCards = [];
+	isChecking = false;
+	// 関数呼び出し
+	buildBoard();
+	updateBoard();
+});

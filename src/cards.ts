@@ -6,9 +6,13 @@ export interface Card {
 }
 
 // 8ペアのカード配列を作り、シャッフルして返す関数
-export function createShuffledCards(): Card[] {
-	const values = [1, 2, 3, 4, 5, 6, 7, 8];
-	const pairedValues = [...values, ...values]; //同じ数字を2つずつ並べる(スプレッド構文)16個作る。ペアの元。
+// 引数pairCount: number を受け取る
+export function createShuffledCards(pairCount: number): Card[] {
+	const values: number[] = []; // pairCountまでの数字を配列に詰める
+	for(let i = 1; i <= pairCount; i++){
+		values.push(i);
+	}
+	const pairedValues = [...values, ...values]; // 同じ数字を2つずつ並べる(スプレッド構文)16個作る。ペアの元。
 
 	// Fisher-Yatesアルゴリズムでシャッフル
 	// Fisher-Yatesアルゴリズム：まだ処理していない範囲でランダムな位置と交換していくアルゴリズム
