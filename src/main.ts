@@ -1,6 +1,9 @@
 import './style.css'
 import { createShuffledCards, type Card } from "./cards.ts";
 
+/* ------------------------------------- */
+/* 取得関連
+/* ------------------------------------- */
 // カード表示部分
 const board = document.querySelector<HTMLDivElement>('#board')!;
 // 残りペア表示部分
@@ -11,10 +14,19 @@ const restartButton = document.querySelector<HTMLButtonElement>('#restart')!;
 const difficultySelect = document.querySelector<HTMLSelectElement>('#difficulty')!;
 // タイマー取得
 const timerSpan = document.querySelector<HTMLSelectElement>('#timer')!;
+// スタート画面取得
+const startScreen = document.querySelector<HTMLSelectElement>('#start-screen')!;
+// スタートボタン取得
+const startButton = document.querySelector<HTMLSelectElement>('#start-button')!;
+// ゲーム画面取得
+const gameScreen = document.querySelector<HTMLSelectElement>('#game-screen')!;
+// ゲーム画面取得
+const changeDifficulty = document.querySelector<HTMLSelectElement>('#change-difficulty')!;
+
 
 // ゲーム全体の状態を持つ変数
 // カードの状態を書き換える必要があるため let で宣言
-let cards: Card[] = createShuffledCards(Number(difficultySelect));
+let cards: Card[] = [];
 
 // 今めくられている判定町のカードを一時保存する配列
 let flippedCards: Card[] = [];
@@ -29,6 +41,17 @@ let timerInterval: number | undefined;
 
 // カードのidとDOM要素（ボタン）を紐づけておく
 let cardElements = new Map<number, HTMLButtonElement>();
+
+// ゲームを開始する処理（スタートボタン・リスタートボタン）
+function startGame() {
+	cards = createShuffledCards(Number(difficultySelect.value));
+	flippedCards = [];
+	isChecking = false;
+	buildBoard();
+	updateBoard();
+	// タイマーを始める
+	startTimer();
+}
 
 // タイマーを開始する関数
 function startTimer() {
@@ -97,16 +120,16 @@ function updateBoard() {
 
 // リスタートボタンが押されたときの処理
 restartButton.addEventListener('click', () => {
-	// カードを入れ替え（数字の配置リセット）
-	cards = createShuffledCards(Number(difficultySelect.value));
-	// 初期化
-	flippedCards = [];
-	isChecking = false;
-	// 関数呼び出し
-	buildBoard();
-	updateBoard();
-	// タイマーを始める
-	startTimer();
+	// ゲーム画面を呼び出し
+	startGame();
+});
+
+// 難易度変更ボタンが押されたときの処理
+changeDifficulty.addEventListener('click', () => {
+	// ゲーム画面を隠してスタート画面を表示
+	gameScreen.classList.add('hidden');
+	startScreen.classList.remove('hidden');
+	stopTimer();
 });
 
 // クリックされたカードを受け取る
@@ -148,6 +171,13 @@ function handleCardClick(card: Card) {
 	}
 }
 
+// スタートボタン処理
+startButton.addEventListener('click', () => {
+	startScreen.classList.add('hidden');
+	gameScreen.classList.remove('hidden');
+	startGame();
+});
+/*
 difficultySelect.addEventListener('change', () => {
 	// カードを入れ替え（数字の配置リセット）
 	cards = createShuffledCards(Number(difficultySelect.value));
@@ -160,9 +190,4 @@ difficultySelect.addEventListener('change', () => {
 	// タイマーを始める
 	startTimer();
 });
-
-
-buildBoard();
-updateBoard();
-// タイマーを始める
-startTimer();
+*/

@@ -30,6 +30,9 @@ p {
 	margin: 0 0 16px;
 }
 
+.hidden{
+	display: none;
+}
 
 /*-----------------------------------------*/
 /* 全体
@@ -43,6 +46,25 @@ p {
 	justify-content: center;
 }
 
+/*-----------------------------------------*/
+/* 難易度
+/*-----------------------------------------*/
+#start-screen label{
+	display: flex;
+	justify-content: center;
+	color: #fff;
+}
+#start-button{
+	padding: 5px 25px;
+	margin-top: 15px;
+	border: none;
+	border-radius: 20px;
+	color: #fff;
+	background-color: #b71c1c;
+	appearance: none;
+	-webkit-appearance: none;
+	-moz-appearance: none;
+}
 
 /*-----------------------------------------*/
 /* カード部分
@@ -118,21 +140,27 @@ p {
 }
 
 /*-----------------------------------------*/
-/* もう一度遊ぶボタン
+/* ゲーム画面選択ボタン
 /*-----------------------------------------*/
+.select-button{
+	display: flex;
+	justify-content: center;
+	align-items: center;
+	gap: 16px;
+	max-width: 340px;
+	margin: 30px auto 0;
+}
+
 #restart {
 	display: flex;
 	justify-content: center;
 	align-items: center;
-	min-width: 200px;
-	padding: .5em 2em;
-	margin: 30px auto 0;
+	min-width: 100px;
+	padding: 8px 1.5rem;
 	border: none;
-	border-radius: 4px;
 	background-color: #D4AF37;
 	color: #111111;
 	font-weight: 600;
-	font-size: 1em;
 	cursor: pointer;
 	transition: background-color .3s ease-in-out;
 }
@@ -147,6 +175,6 @@ p {
 	-webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M21.5 2v6h-6M21.34 15.57a10 10 0 1 1-.57-8.38'/%3E%3C/svg%3E") center / contain no-repeat;
 }
 
-#restart:hover {
-	background-color: #b59049;
+#change-difficulty{
+	padding: 8px 1.5rem;
 }
