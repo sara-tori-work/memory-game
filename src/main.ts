@@ -9,6 +9,8 @@ const remainingSpan = document.querySelector<HTMLSpanElement>('#remaining')!;
 const restartButton = document.querySelector<HTMLButtonElement>('#restart')!;
 // 難易度取得
 const difficultySelect = document.querySelector<HTMLSelectElement>('#difficulty')!;
+// タイマー取得
+const timerSpan = document.querySelector<HTMLSelectElement>('#timer')!;
 
 // ゲーム全体の状態を持つ変数
 // カードの状態を書き換える必要があるため let で宣言
@@ -20,11 +22,34 @@ let flippedCards: Card[] = [];
 // 判定中（不一致で戻すアニメーション待ち）かどうかロックする
 let isChecking = false;
 
+// ゲーム開始時刻（タイムスタンプ）
+let startTime = 0;
+// setIntervalのIDを保持する変数
+let timerInterval: number | undefined;
+
 // カードのidとDOM要素（ボタン）を紐づけておく
 let cardElements = new Map<number, HTMLButtonElement>();
 
+// タイマーを開始する関数
+function startTimer() {
+	stopTimer(); // 前のタイマーが動いていたら止めてから開始する（念のため）
+	startTime = Date.now();
+	timerInterval = window.setInterval(() => { // 中の処理を100ミリ秒ごとに繰り返す
+		const elapsedSeconds = (Date.now() - startTime) / 1000; // 開始時間-現在の時刻
+		timerSpan.textContent = elapsedSeconds.toFixed(1); // 小数点第一位まで文字列にする
+	}, 100);
+}
+
+// タイマーを止める関数
+function stopTimer() {
+	if (timerInterval !== undefined) {
+		clearInterval(timerInterval); // 保存しておいたIDを使って繰り返し処理を停止
+		timerInterval = undefined;
+	}
+}
+
 // 最初に1回だけ、n枚のボタンを作る関数
-function  buildBoard() {
+function buildBoard() {
 	board.innerHTML = ''; // 一度空にして作り直す
 	cardElements.clear();
 
@@ -54,9 +79,9 @@ function  buildBoard() {
 function updateBoard() {
 	for (const card of cards) {
 		const cardButton = cardElements.get(card.id)!;
-			cardButton.classList.toggle('matched', card.isMatched);
-			// isFlippedまたはisMatchedのとき、flippedをつける
-			cardButton.classList.toggle('flipped', card.isFlipped || card.isMatched);
+		cardButton.classList.toggle('matched', card.isMatched);
+		// isFlippedまたはisMatchedのとき、flippedをつける
+		cardButton.classList.toggle('flipped', card.isFlipped || card.isMatched);
 	}
 
 	// 揃っていないカードの枚数を数えて2で割る→残りのペアを計算
@@ -66,6 +91,7 @@ function updateBoard() {
 	// 全部そろったらCLEAR
 	if (remainingPairs === 0) {
 		remainingSpan.textContent = '0 クリア！';
+		stopTimer(); // タイマーを止める
 	}
 }
 
@@ -79,6 +105,8 @@ restartButton.addEventListener('click', () => {
 	// 関数呼び出し
 	buildBoard();
 	updateBoard();
+	// タイマーを始める
+	startTimer();
 });
 
 // クリックされたカードを受け取る
@@ -120,9 +148,6 @@ function handleCardClick(card: Card) {
 	}
 }
 
-buildBoard();
-updateBoard();
-
 difficultySelect.addEventListener('change', () => {
 	// カードを入れ替え（数字の配置リセット）
 	cards = createShuffledCards(Number(difficultySelect.value));
@@ -132,4 +157,12 @@ difficultySelect.addEventListener('change', () => {
 	// 関数呼び出し
 	buildBoard();
 	updateBoard();
+	// タイマーを始める
+	startTimer();
 });
+
+
+buildBoard();
+updateBoard();
+// タイマーを始める
+startTimer();
