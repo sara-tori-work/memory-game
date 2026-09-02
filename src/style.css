@@ -9,6 +9,7 @@ body {
 }
 
 #app {
+	position: relative;
 	min-width: 400px;
 	width: fit-content;
 	padding: 24px;
@@ -177,4 +178,76 @@ p {
 
 #change-difficulty{
 	padding: 8px 1.5rem;
+}
+
+
+/*-----------------------------------------*/
+/* クリア画面
+/*-----------------------------------------*/
+#clear-overlay{
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	position: absolute;
+	inset: 0;
+	background: rgba(0, 0, 0, 0.6);
+	border-radius: 12px;
+	animation: fadeIn 0.4s ease;
+}
+
+#clear-overlay.hidden{
+	display: none;
+}
+
+.clear-box{
+	padding: 32px 24px;
+	border-radius: 12px;
+	background: #fff;
+	text-align: center;
+	animation: popIn 0.4s ease;
+}
+
+.clear-box h2{
+	margin-bottom: 12px;
+	color: #1a1a1a;
+	font-size: 24px;
+}
+
+.clear-box p {
+	margin: 0 0 16px;
+	color: #444;
+}
+
+#clear-restart{
+	display: flex;
+	justify-content: center;
+	align-items: center;
+	min-width: 100px;
+	padding: 8px 1.5rem;
+	border: none;
+	background-color: #D4AF37;
+	color: #111111;
+	font-weight: 600;
+	cursor: pointer;
+	transition: background-color .3s ease-in-out;
+}
+
+#clear-restart::before {
+	content: '';
+	inline-size: 1.25em;
+	block-size: 1.25em;
+	margin-inline-end: 0.3rem;
+	background-color: currentColor;
+	mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M21.5 2v6h-6M21.34 15.57a10 10 0 1 1-.57-8.38'/%3E%3C/svg%3E") center / contain no-repeat;
+	-webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M21.5 2v6h-6M21.34 15.57a10 10 0 1 1-.57-8.38'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes popIn {
+  from { transform: scale(0.8); opacity: 0; }
+  to { transform: scale(1); opacity: 1; }
 }

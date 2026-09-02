@@ -20,8 +20,14 @@ const startScreen = document.querySelector<HTMLSelectElement>('#start-screen')!;
 const startButton = document.querySelector<HTMLSelectElement>('#start-button')!;
 // ゲーム画面取得
 const gameScreen = document.querySelector<HTMLSelectElement>('#game-screen')!;
-// ゲーム画面取得
-const changeDifficulty = document.querySelector<HTMLSelectElement>('#change-difficulty')!;
+// 難易度変更ボタン取得
+const changeDifficulty = document.querySelector<HTMLButtonElement>('#change-difficulty')!;
+// クリア画面取得
+const clearOverlay = document.querySelector<HTMLSelectElement>('#clear-overlay')!;
+// クリア時間取得
+const clearTimeSpan = document.querySelector<HTMLSelectElement>('#clear-time')!;
+// クリアもう一度遊ぶ取得
+const clearRestartButton = document.querySelector<HTMLButtonElement>('#clear-restart')!;
 
 
 // ゲーム全体の状態を持つ変数
@@ -115,6 +121,8 @@ function updateBoard() {
 	if (remainingPairs === 0) {
 		remainingSpan.textContent = '0 クリア！';
 		stopTimer(); // タイマーを止める
+		clearTimeSpan.textContent = timerSpan.textContent; // 終了時間取得
+		clearOverlay.classList.remove('hidden');
 	}
 }
 
@@ -130,6 +138,12 @@ changeDifficulty.addEventListener('click', () => {
 	gameScreen.classList.add('hidden');
 	startScreen.classList.remove('hidden');
 	stopTimer();
+});
+
+// クリア後もう一度遊ぶボタンの処理
+clearRestartButton.addEventListener('click', () => {
+	clearOverlay.classList.add('hidden');
+	startGame();
 });
 
 // クリックされたカードを受け取る
